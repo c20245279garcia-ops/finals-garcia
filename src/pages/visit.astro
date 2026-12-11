@@ -65,33 +65,43 @@ import Footer from '../components/Footer.astro';
 					</div>
 
 					<div class="visit-contact-grid reveal">
-						<form id="contact-form">
+						<form id="contact-form" action="/api/contact" method="POST">
 							<label>
 								<span>Your name</span>
-								<input name="name" type="text" autocomplete="name" required />
+								<input name="name" type="text" autocomplete="name" maxlength="100" required />
 							</label>
 							<label>
 								<span>Your email</span>
-								<input name="email" type="email" autocomplete="email" required />
+								<input name="email" type="email" autocomplete="email" maxlength="254" required />
 							</label>
 							<label>
 								<span>Subject</span>
-								<input name="subject" type="text" required />
+								<input name="subject" type="text" maxlength="150" />
 							</label>
 							<label>
 								<span>Message</span>
-								<textarea name="message" rows="6" required></textarea>
+								<textarea name="message" rows="6" maxlength="2000" required></textarea>
 							</label>
-							<button type="submit">Prepare email <span aria-hidden="true">↗</span></button>
-							<p class="contact-note" id="contact-status" aria-live="polite">
-								Submitting opens your email app with a prepared draft. Add the recipient before sending; no public contact email has been configured.
+							<div class="honeypot" aria-hidden="true">
+								<label for="website">Leave this field empty</label>
+								<input
+									id="website"
+									name="website"
+									type="text"
+									tabindex="-1"
+									autocomplete="off"
+								/>
+							</div>
+							<button type="submit">Send message <span aria-hidden="true">↗</span></button>
+							<p class="contact-note">
+								Your message will be sent to the guide’s inbox using Resend. Your email address is used as the reply-to address; please do not include sensitive information.
 							</p>
 						</form>
 						<aside class="visit-contact-aside">
 							<p class="visit-eyebrow">A NOTE ABOUT THIS FORM</p>
-							<h3>No message is stored on this site.</h3>
+							<h3>Messages go to the guide’s inbox.</h3>
 							<p>
-								This static guide has no message server. The form checks the required fields and prepares an email draft in your email app; you can review it and add the recipient before sending.
+								Resend delivers submissions to the configured inbox. The email you enter is included as the reply-to address. Please do not send sensitive information.
 							</p>
 							<a href="#guide">Learn about this guide <span aria-hidden="true">↗</span></a>
 						</aside>
@@ -103,29 +113,6 @@ import Footer from '../components/Footer.astro';
 		<Footer />
 	</body>
 </html>
-
-<script>
-	const contactForm = document.querySelector('#contact-form');
-	const contactStatus = document.querySelector('#contact-status');
-
-	contactForm?.addEventListener('submit', (event) => {
-		event.preventDefault();
-		const formData = new FormData(contactForm);
-		const subject = String(formData.get('subject')).trim();
-		const body = [
-			`Name: ${String(formData.get('name')).trim()}`,
-			`Email: ${String(formData.get('email')).trim()}`,
-			'',
-			String(formData.get('message')).trim(),
-		].join('\n');
-
-		window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-		if (contactStatus) {
-			contactStatus.textContent =
-				'Your email app should open with the draft. Add the recipient before sending.';
-		}
-	});
-</script>
 
 <style>
 	:global(*) {
@@ -303,6 +290,10 @@ import Footer from '../components/Footer.astro';
 
 	#contact-form textarea {
 		resize: vertical;
+	}
+
+	.honeypot {
+		display: none;
 	}
 
 	#contact-form input:focus-visible,

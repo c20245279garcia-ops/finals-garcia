@@ -1,15 +1,18 @@
 ---
-// Form posts to /api/contact later (bonus)
 ---
 <form action="/api/contact" method="POST" class="space-y-4 max-w-lg mx-auto">
   <input type="text" name="name" placeholder="Your name" required
+    maxlength="100" class="w-full p-3 border rounded dark:bg-bark-800 dark:border-bark-700" />
+  <input type="email" name="email" placeholder="Email" required maxlength="254"
     class="w-full p-3 border rounded dark:bg-bark-800 dark:border-bark-700" />
-  <input type="email" name="email" placeholder="Email" required
+  <input type="text" name="subject" placeholder="Subject" maxlength="150"
     class="w-full p-3 border rounded dark:bg-bark-800 dark:border-bark-700" />
-  <textarea name="message" rows="5" placeholder="Your message" required
+  <textarea name="message" rows="5" placeholder="Your message" required maxlength="2000"
     class="w-full p-3 border rounded dark:bg-bark-800 dark:border-bark-700"></textarea>
-  <!-- Honeypot (hidden anti-spam) -->
-  <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" />
+  <div class="hidden" aria-hidden="true">
+    <label for="contact-website">Leave this field empty</label>
+    <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
   <button type="submit" class="bg-crimson text-white px-6 py-3 rounded hover:bg-crimson-light transition">
     Send Inquiry
   </button>

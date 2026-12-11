@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Message sent" description="Your message was sent to the Southern Iloilo guide.">
+	<section class="form-result" aria-labelledby="result-title">
+		<p class="result-eyebrow">MESSAGE RECEIVED</p>
+		<h1 id="result-title">Thank you!</h1>
+		<p>Your message was sent. We’ll be in touch if a reply is needed.</p>
+		<a href="/visit">Back to Visit</a>
+	</section>
+</BaseLayout>
+
+<style>
+	.form-result {
+		display: flex;
+		min-height: calc(100vh - 140px);
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 150px 24px 80px;
+		background: var(--site-page-bg);
+		color: var(--site-text);
+		text-align: center;
+	}
+
+	.result-eyebrow {
+		margin: 0 0 16px;
+		color: var(--site-accent);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+	}
+
+	h1 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(48px, 8vw, 76px);
+		font-weight: 400;
+	}
+
+	.form-result > p:not(.result-eyebrow) {
+		color: var(--site-text-muted);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 16px;
+		line-height: 1.7;
+	}
+
+	.form-result a {
+		margin-top: 16px;
+		border-bottom: 1px solid var(--site-accent);
+		padding-bottom: 6px;
+		color: var(--site-accent);
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+</style>
