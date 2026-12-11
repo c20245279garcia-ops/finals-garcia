@@ -3,6 +3,7 @@ const currentPage = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="site-header">
+	<div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 	<a class="wordmark" href="/" aria-label="Southern Iloilo home">
 		<span class="wordmark-mark" aria-hidden="true">S<span>I</span></span>
 		<span class="wordmark-name">Southern<br />Iloilo</span>
@@ -24,14 +25,9 @@ const currentPage = Astro.url.pathname.replace(/\/$/, '') || '/';
 			aria-current={currentPage === '/festivals' ? 'page' : undefined}>Festivals</a
 		>
 		<a
-			class={currentPage === '/about' ? 'active' : undefined}
-			href="/about"
-			aria-current={currentPage === '/about' ? 'page' : undefined}>About</a
-		>
-		<a
-			class={currentPage === '/contact' ? 'active' : undefined}
-			href="/contact"
-			aria-current={currentPage === '/contact' ? 'page' : undefined}>Contact</a
+			class={currentPage === '/visit' ? 'active' : undefined}
+			href="/visit"
+			aria-current={currentPage === '/visit' ? 'page' : undefined}>Visit</a
 		>
 		<button
 			class="theme-toggle"
@@ -66,6 +62,10 @@ const currentPage = Astro.url.pathname.replace(/\/$/, '') || '/';
 	});
 </script>
 
+<script>
+	import '../scripts/animations.js';
+</script>
+
 <style>
 	.site-header {
 		position: absolute;
@@ -80,6 +80,19 @@ const currentPage = Astro.url.pathname.replace(/\/$/, '') || '/';
 		padding: 0 6.2%;
 		background: #ffffff;
 		color: var(--site-text);
+	}
+
+	.scroll-progress {
+		position: fixed;
+		z-index: 20;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 3px;
+		transform: scaleX(0);
+		transform-origin: left center;
+		background: var(--site-accent);
+		pointer-events: none;
 	}
 
 	.wordmark {
@@ -201,6 +214,12 @@ const currentPage = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 	@media (max-width: 350px) {
 		.wordmark-name {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.scroll-progress {
 			display: none;
 		}
 	}

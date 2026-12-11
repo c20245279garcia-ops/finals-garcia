@@ -29,7 +29,7 @@ import { festivals } from '../data/festivals.js';
 					<p class="eyebrow"><span></span> LIVING CULTURE · CELEBRATION · CRAFT</p>
 					<h1 id="page-title">The south<br />comes <em>alive.</em></h1>
 					<p class="banner-description">
-						Follow the rhythm of Miagao, where history takes to the streets and hablon weaves generations together.
+						From Miagao’s celebrations to nearby city festivals, the region’s history and traditions come alive in the streets.
 					</p>
 					<a class="banner-link" href="#festival-list">Find a festival <span aria-hidden="true">↓</span></a>
 				</div>
@@ -43,19 +43,19 @@ import { festivals } from '../data/festivals.js';
 			</section>
 
 			<section class="festival-list section-wrap" id="festival-list" aria-labelledby="festival-title">
-				<div class="section-heading">
+				<div class="section-heading reveal">
 					<div>
 						<p class="eyebrow eyebrow-dark">Mark the calendar</p>
 						<h2 id="festival-title">Gather, celebrate, <em>remember.</em></h2>
 					</div>
 					<p class="section-intro">
-						These two Miagao celebrations bring local history and hablon weaving into the streets.
+						Explore Miagao’s Hablon and Salakayan traditions alongside major festivals in nearby Iloilo City.
 					</p>
 				</div>
 
 				<div class="festival-grid">
 					{festivals.map((festival, index) => (
-						<article class={`festival-card art-${festival.art}`}>
+						<article class={`festival-card art-${festival.art} reveal`}>
 							<div class={`festival-art${festival.image ? ' has-photo' : ''}`}>
 								{festival.image && (
 									<img
@@ -101,7 +101,7 @@ import { festivals } from '../data/festivals.js';
 					))}
 				</div>
 
-				<div class="festival-note">
+				<div class="festival-note reveal">
 					<p>Planning around an event? Confirm dates with local organizers before you travel.</p>
 					<a href="/landmarks">Explore the landmarks <span aria-hidden="true">↗</span></a>
 				</div>

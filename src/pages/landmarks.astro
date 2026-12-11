@@ -58,19 +58,19 @@ import { landmarks as places } from '../data/landmarks.js';
 			</section>
 
 			<section class="catalog section-wrap" id="catalog" aria-labelledby="catalog-title">
-				<div class="catalog-heading">
+				<div class="catalog-heading reveal">
 					<div>
 						<p class="eyebrow eyebrow-dark">The places that hold a story</p>
 						<h2 id="catalog-title">Made of <em>many layers.</em></h2>
 					</div>
 					<p class="catalog-intro">
-						Follow the southern coast through Miagao Church, Guimbal Watchtower, and San Joaquin Campo Santo.
+						Follow the southern coast through Miagao Church, Guimbal Watchtower, San Joaquin Campo Santo, and Tigbauan Church.
 					</p>
 				</div>
 
 				<div class="place-grid">
 					{places.map((place, index) => (
-						<article class="place-card">
+						<article class="place-card reveal">
 							<div
 								class={`place-art art-${place.illustration}${place.image ? ' has-photo' : ''}`}
 							>

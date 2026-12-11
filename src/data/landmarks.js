@@ -40,4 +40,19 @@ export const landmarks = [
 		licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
 		illustration: 'campo',
 	},
+	{
+		name: 'Tigbauan Church',
+		category: 'Historic Church',
+		location: 'Tigbauan',
+		description:
+			'A coastal parish church known for its striking facade and place in southern Iloilo’s religious heritage.',
+		image:
+			'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Church_of_Tigbauan%2C_Iloilo.jpg/960px-Church_of_Tigbauan%2C_Iloilo.jpg',
+		imageAlt: 'Facade of Tigbauan Church in Iloilo',
+		photographer: 'Joelaldor',
+		imageSource: 'https://commons.wikimedia.org/wiki/File:Church_of_Tigbauan,_Iloilo.jpg',
+		license: 'CC BY-SA 4.0',
+		licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+		illustration: 'parish',
+	},
 ];

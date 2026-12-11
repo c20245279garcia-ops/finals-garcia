@@ -11,8 +11,7 @@ const currentPage = Astro.url.pathname.replace(/\/$/, '') || '/';
 	<nav class="footer-nav" aria-label="Footer navigation">
 		<a href="/landmarks" aria-current={currentPage === '/landmarks' ? 'page' : undefined}>Landmarks</a>
 		<a href="/festivals" aria-current={currentPage === '/festivals' ? 'page' : undefined}>Festivals</a>
-		<a href="/about" aria-current={currentPage === '/about' ? 'page' : undefined}>About</a>
-		<a href="/contact" aria-current={currentPage === '/contact' ? 'page' : undefined}>Contact</a>
+		<a href="/visit" aria-current={currentPage === '/visit' ? 'page' : undefined}>Visit</a>
 	</nav>
 	<span class="copyright">HER-13 · PANAY ISLAND, PHILIPPINES</span>
 </footer>

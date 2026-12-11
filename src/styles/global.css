@@ -98,8 +98,7 @@ body {
 :root.dark .overview,
 :root.dark .catalog,
 :root.dark .festival-list,
-:root.dark .about-page,
-:root.dark .contact-page {
+:root.dark .visit-page {
   background-color: var(--site-page-bg);
   color: var(--site-text);
 }

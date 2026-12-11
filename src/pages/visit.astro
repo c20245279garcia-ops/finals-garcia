@@ -1,0 +1,418 @@
+---
+import { landmarks } from '../data/landmarks.js';
+import { festivals } from '../data/festivals.js';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="Plan a visit to Miagao and southern Iloilo, explore its heritage and festivals, or send a question about this guide."
+		/>
+		<meta name="theme-color" content="#ffffff" />
+		<title>Visit — Miagao &amp; Southern Iloilo</title>
+	</head>
+	<body>
+		<Header />
+
+		<main class="visit-page">
+			<section class="visit-hero" aria-labelledby="visit-title">
+				<p class="visit-eyebrow">HERITAGE · LIVING CULTURE · SOUTHERN ILOILO</p>
+				<h1 id="visit-title">A place woven<br />in <em>time.</em></h1>
+				<p class="visit-hero-copy">
+					Plan a visit through Miagao and southern Iloilo, where historic landmarks, hablon weaving, and local celebrations keep stories alive.
+				</p>
+			</section>
+
+			<div class="visit-content">
+				<section class="visit-guide reveal" id="guide" aria-labelledby="guide-title">
+					<div>
+						<p class="visit-eyebrow">THE REGION</p>
+						<h2 id="guide-title">Stone, shore,<br />and hablon.</h2>
+					</div>
+					<div class="visit-guide-copy">
+						<p>
+							Miagao’s UNESCO-listed church and the Guimbal Watchtower reflect the region’s layered history. The San Joaquin Campo Santo adds another remarkable stop along the southern Iloilo coast.
+						</p>
+						<p>
+							Hablon weaving and Miagao’s Salakayan and Hablon festivals offer a glimpse of local traditions. Nearby Iloilo City adds the Paraw Regatta and Dinagyang to the region’s calendar.
+						</p>
+						<div class="visit-links">
+							<a href="/landmarks">Explore {landmarks.length} landmarks <span aria-hidden="true">↗</span></a>
+							<a href="/festivals">See {festivals.length} festivals <span aria-hidden="true">↗</span></a>
+						</div>
+					</div>
+				</section>
+
+				<section class="visit-contact" id="contact" aria-labelledby="contact-title">
+					<div class="visit-contact-heading">
+						<div>
+							<p class="visit-eyebrow">QUESTIONS · SUGGESTIONS · LOCAL STORIES</p>
+							<h2 id="contact-title">Let’s keep the conversation <em>going.</em></h2>
+						</div>
+						<p>
+							Share a question or suggest a correction for this guide to Miagao and southern Iloilo.
+						</p>
+					</div>
+
+					<div class="visit-contact-grid reveal">
+						<form id="contact-form">
+							<label>
+								<span>Your name</span>
+								<input name="name" type="text" autocomplete="name" required />
+							</label>
+							<label>
+								<span>Your email</span>
+								<input name="email" type="email" autocomplete="email" required />
+							</label>
+							<label>
+								<span>Subject</span>
+								<input name="subject" type="text" required />
+							</label>
+							<label>
+								<span>Message</span>
+								<textarea name="message" rows="6" required></textarea>
+							</label>
+							<button type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+							<p class="contact-note" id="contact-status" aria-live="polite">
+								Submitting opens your email app with a prepared draft. Add the recipient before sending; no public contact email has been configured.
+							</p>
+						</form>
+						<aside class="visit-contact-aside">
+							<p class="visit-eyebrow">A NOTE ABOUT THIS FORM</p>
+							<h3>No message is stored on this site.</h3>
+							<p>
+								This static guide has no message server. The form checks the required fields and prepares an email draft in your email app; you can review it and add the recipient before sending.
+							</p>
+							<a href="#guide">Learn about this guide <span aria-hidden="true">↗</span></a>
+						</aside>
+					</div>
+				</section>
+			</div>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<script>
+	const contactForm = document.querySelector('#contact-form');
+	const contactStatus = document.querySelector('#contact-status');
+
+	contactForm?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const formData = new FormData(contactForm);
+		const subject = String(formData.get('subject')).trim();
+		const body = [
+			`Name: ${String(formData.get('name')).trim()}`,
+			`Email: ${String(formData.get('email')).trim()}`,
+			'',
+			String(formData.get('message')).trim(),
+		].join('\n');
+
+		window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+		if (contactStatus) {
+			contactStatus.textContent =
+				'Your email app should open with the draft. Add the recipient before sending.';
+		}
+	});
+</script>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(body) {
+		margin: 0;
+		font-family: Arial, Helvetica, sans-serif;
+	}
+
+	.visit-page {
+		background: var(--site-page-bg);
+		color: var(--site-text);
+	}
+
+	.visit-hero {
+		padding: 180px max(8%, calc((100% - 1080px) / 2)) 86px;
+		background: var(--site-dark-surface);
+		color: var(--site-light-text);
+	}
+
+	.visit-eyebrow {
+		margin: 0 0 20px;
+		color: #d7a674;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+	}
+
+	.visit-hero h1 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(58px, 8vw, 92px);
+		font-weight: 400;
+		letter-spacing: -0.06em;
+		line-height: 0.98;
+	}
+
+	.visit-hero h1 em,
+	.visit-contact-heading h2 em {
+		color: #d7a674;
+		font-weight: 400;
+	}
+
+	.visit-hero-copy {
+		max-width: 550px;
+		margin: 27px 0 0;
+		color: rgb(255 248 233 / 78%);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 16px;
+		line-height: 1.8;
+	}
+
+	.visit-content {
+		max-width: 1080px;
+		margin: 0 auto;
+		padding-bottom: 90px;
+	}
+
+	.visit-guide {
+		display: grid;
+		grid-template-columns: 0.9fr 1.1fr;
+		gap: 80px;
+		padding: 82px 0;
+		border-bottom: 1px solid var(--site-border);
+	}
+
+	.visit-guide h2 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(36px, 4vw, 52px);
+		font-weight: 400;
+		letter-spacing: -0.04em;
+		line-height: 1.05;
+	}
+
+	.visit-guide-copy {
+		color: var(--site-text-muted);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 15px;
+		line-height: 1.85;
+	}
+
+	.visit-guide-copy p:first-child {
+		margin-top: 0;
+	}
+
+	.visit-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px 28px;
+		margin-top: 28px;
+		color: var(--site-accent);
+		font-family: Arial, Helvetica, sans-serif;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.visit-links a {
+		padding-bottom: 7px;
+		border-bottom: 1px solid var(--site-border);
+	}
+
+	.visit-links a span {
+		margin-left: 7px;
+		font-size: 14px;
+	}
+
+	.visit-contact {
+		padding-top: 72px;
+	}
+
+	.visit-contact-heading {
+		display: grid;
+		grid-template-columns: 1.2fr 0.8fr;
+		align-items: end;
+		gap: 78px;
+		margin-bottom: 35px;
+	}
+
+	.visit-contact-heading h2 {
+		max-width: 610px;
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(38px, 5vw, 58px);
+		font-weight: 400;
+		letter-spacing: -0.04em;
+		line-height: 1.05;
+	}
+
+	.visit-contact-heading > p {
+		margin: 0 0 4px;
+		color: var(--site-text-muted);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 14px;
+		line-height: 1.8;
+	}
+
+	.visit-contact-grid {
+		display: grid;
+		grid-template-columns: 1.2fr 0.8fr;
+		gap: 78px;
+	}
+
+	#contact-form {
+		display: grid;
+		gap: 20px;
+	}
+
+	#contact-form label {
+		display: grid;
+		gap: 8px;
+		color: var(--site-text-muted);
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	#contact-form input,
+	#contact-form textarea {
+		width: 100%;
+		border: 1px solid var(--site-border);
+		border-radius: 0;
+		padding: 12px 13px;
+		background: var(--site-card-bg);
+		color: var(--site-text);
+		font: 14px Georgia, 'Times New Roman', serif;
+		letter-spacing: normal;
+		text-transform: none;
+	}
+
+	#contact-form textarea {
+		resize: vertical;
+	}
+
+	#contact-form input:focus-visible,
+	#contact-form textarea:focus-visible {
+		outline: 2px solid #9c573a;
+		outline-offset: 2px;
+	}
+
+	#contact-form button {
+		display: flex;
+		width: max-content;
+		align-items: center;
+		gap: 24px;
+		border: 0;
+		padding: 14px 18px;
+		background: #9c573a;
+		color: #fff8e9;
+		cursor: pointer;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	#contact-form button:hover {
+		background: #75412f;
+	}
+
+	.contact-note {
+		margin: -7px 0 0;
+		color: var(--site-text-muted);
+		font-size: 11px;
+		line-height: 1.65;
+	}
+
+	.visit-contact-aside {
+		align-self: start;
+		padding: 26px;
+		background: var(--site-surface-muted);
+	}
+
+	.visit-contact-aside h3 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 29px;
+		font-weight: 400;
+		line-height: 1.1;
+	}
+
+	.visit-contact-aside > p:not(.visit-eyebrow) {
+		color: var(--site-text-muted);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 13px;
+		line-height: 1.8;
+	}
+
+	.visit-contact-aside a {
+		display: inline-block;
+		margin-top: 10px;
+		color: var(--site-accent);
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	@media (max-width: 900px) {
+		.visit-content {
+			padding-right: 7%;
+			padding-left: 7%;
+		}
+
+		.visit-guide,
+		.visit-contact-heading,
+		.visit-contact-grid {
+			gap: 45px;
+		}
+	}
+
+	@media (max-width: 650px) {
+		.visit-hero {
+			padding: 145px 7% 67px;
+		}
+
+		.visit-content {
+			padding-bottom: 65px;
+		}
+
+		.visit-guide {
+			grid-template-columns: 1fr;
+			gap: 25px;
+			padding: 62px 0;
+		}
+
+		.visit-guide-copy {
+			font-size: 14px;
+		}
+
+		.visit-contact {
+			padding-top: 58px;
+		}
+
+		.visit-contact-heading,
+		.visit-contact-grid {
+			grid-template-columns: 1fr;
+			gap: 30px;
+		}
+
+		.visit-contact-heading h2 {
+			font-size: clamp(38px, 10vw, 52px);
+		}
+	}
+</style>

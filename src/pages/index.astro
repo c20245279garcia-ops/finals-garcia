@@ -89,7 +89,7 @@ const featuredHighlights = [
 				<div class="hero-side-note">HERITAGE · CRAFT · COAST</div>
 			</section>
 
-			<section class="overview section-wrap" id="overview" aria-labelledby="overview-title">
+			<section class="overview section-wrap reveal" id="overview" aria-labelledby="overview-title">
 				<div class="section-label"><span>01</span> A SOUTHERN ILOILO GUIDE</div>
 				<div class="overview-grid">
 					<div>
@@ -117,7 +117,7 @@ const featuredHighlights = [
 			<section class="highlights" id="discover" aria-labelledby="highlights-title">
 				<div class="section-wrap">
 					<div class="section-label section-label-light"><span>02</span> THE FIRST THREADS</div>
-					<div class="highlights-heading">
+					<div class="highlights-heading reveal">
 						<div>
 							<p class="eyebrow">A few good places to begin</p>
 							<h2 id="highlights-title">Made to be<br /><em>remembered.</em></h2>
@@ -128,7 +128,7 @@ const featuredHighlights = [
 					</div>
 					<div class="cards">
 						{featuredHighlights.map((item, index) => (
-							<article class={`highlight-card card-${index + 1}`}>
+							<article class={`highlight-card card-${index + 1} reveal`}>
 								<div class="card-topline"><span>{item.type}</span><span>{item.number} / {String(item.total).padStart(2, '0')}</span></div>
 								<div class="card-art">
 									<img class="card-photo" src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
