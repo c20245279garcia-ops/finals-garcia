@@ -1,0 +1,16 @@
+---
+// Form posts to /api/contact later (bonus)
+---
+<form action="/api/contact" method="POST" class="space-y-4 max-w-lg mx-auto">
+  <input type="text" name="name" placeholder="Your name" required
+    class="w-full p-3 border rounded dark:bg-bark-800 dark:border-bark-700" />
+  <input type="email" name="email" placeholder="Email" required
+    class="w-full p-3 border rounded dark:bg-bark-800 dark:border-bark-700" />
+  <textarea name="message" rows="5" placeholder="Your message" required
+    class="w-full p-3 border rounded dark:bg-bark-800 dark:border-bark-700"></textarea>
+  <!-- Honeypot (hidden anti-spam) -->
+  <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off" />
+  <button type="submit" class="bg-crimson text-white px-6 py-3 rounded hover:bg-crimson-light transition">
+    Send Inquiry
+  </button>
+</form>

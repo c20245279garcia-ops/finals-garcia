@@ -1,0 +1,864 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { landmarks as places } from '../data/landmarks.js';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="Explore the heritage churches, coastal watchtowers, historic sites, and natural escapes of Miagao and southern Iloilo."
+		/>
+		<meta name="theme-color" content="#ffffff" />
+		<title>Heritage &amp; Landmarks — Southern Iloilo</title>
+	</head>
+	<body>
+		<Header />
+
+		<main>
+			<section class="page-banner" aria-labelledby="page-title">
+				<div class="banner-texture" aria-hidden="true"></div>
+				<div class="banner-copy">
+					<p class="eyebrow"><span></span> HERITAGE · COAST · COUNTRYSIDE</p>
+					<h1 id="page-title">Landmarks<br /><em>of the south.</em></h1>
+					<p class="banner-description">
+						Stone churches, watchful towers, and wild places — a guide to the stories rooted in southern Iloilo.
+					</p>
+					<div class="banner-meta"><span>{places.length} PLACES TO DISCOVER</span><i></i><span>MIAGAO &amp; BEYOND</span></div>
+				</div>
+				<div class="banner-illustration" aria-hidden="true">
+					<div class="banner-sun"></div>
+					<div class="banner-hill hill-one"></div>
+					<div class="banner-hill hill-two"></div>
+					<svg viewBox="0 0 600 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M75 394V196L127 174V133L183 98V132L234 157V193L282 172V144L319 119V144L360 164V193L409 172V149L454 125V149L508 173V394H75Z" fill="#9C5638"/>
+						<path d="M94 209L128 192V147L182 113V147L219 165V215L280 185V154L319 128V154L350 171V218L407 188V160L454 137V160L493 179V394H94V209Z" fill="#BC7149"/>
+						<path d="M106 236H480V394H106V236Z" fill="#D3A06B"/>
+						<path d="M142 237V394M198 237V394M387 237V394M444 237V394" stroke="#9D6243" stroke-width="4"/>
+						<path d="M257 394V327C257 293 284 266 317 266C350 266 377 293 377 327V394H257Z" fill="#49382E"/>
+						<path d="M121 257H179V294H121V257ZM407 257H465V294H407V257Z" fill="#654333"/>
+						<path d="M130 265H170V286H130V265ZM416 265H456V286H416V265Z" fill="#E5BD86"/>
+						<path d="M282 204H355V224H282V204Z" fill="#8C5138"/>
+						<path d="M299 189C299 178 308 169 319 169C330 169 339 178 339 189V204H299V189Z" fill="#594035"/>
+						<path d="M319 169V155M314 162H324" stroke="#E8C994" stroke-width="3"/>
+						<path d="M57 395H523" stroke="#514335" stroke-width="9"/>
+					</svg>
+					<div class="banner-foreground"></div>
+					<span class="banner-art-label">A SOUTHERN ILOILO FIELD GUIDE</span>
+				</div>
+				<a class="banner-scroll" href="#catalog"><span></span> Browse the collection</a>
+			</section>
+
+			<section class="catalog section-wrap" id="catalog" aria-labelledby="catalog-title">
+				<div class="catalog-heading">
+					<div>
+						<p class="eyebrow eyebrow-dark">The places that hold a story</p>
+						<h2 id="catalog-title">Made of <em>many layers.</em></h2>
+					</div>
+					<p class="catalog-intro">
+						Follow the southern coast through Miagao Church, Guimbal Watchtower, and San Joaquin Campo Santo.
+					</p>
+				</div>
+
+				<div class="place-grid">
+					{places.map((place, index) => (
+						<article class="place-card">
+							<div
+								class={`place-art art-${place.illustration}${place.image ? ' has-photo' : ''}`}
+							>
+								{place.image && (
+									<img class="place-photo" src={place.image} alt={place.imageAlt} loading="lazy" decoding="async" />
+								)}
+								<span class="art-index">{String(index + 1).padStart(2, '0')}</span>
+								<div class="place-illustration" aria-hidden="true">
+									{place.illustration === 'church' && (
+									<svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M46 190V76L84 59V39L119 18V40L151 54V72L183 58V42L207 26V43L235 55V74L269 60V44L291 33V190H46Z" fill="#995A3E"/>
+										<path d="M61 91H276V190H61V91Z" fill="#D3A06B"/>
+										<path d="M128 190V149C128 126 145 108 168 108C191 108 208 126 208 149V190H128Z" fill="#47372D"/>
+										<path d="M80 108H111V133H80V108ZM224 108H255V133H224V108Z" fill="#EBD09F"/>
+										<path d="M150 76H187V87H150V76ZM159 66C159 58 165 52 173 52C181 52 187 58 187 66V76H159V66Z" fill="#79503A"/>
+										<path d="M39 191H281" stroke="#584639" stroke-width="5"/>
+									</svg>
+									)}
+									{place.illustration === 'tower' && (
+									<svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M90 190L110 48H213L235 190H90Z" fill="#9B6748"/>
+										<path d="M103 61H220L207 34H116L103 61Z" fill="#754B38"/>
+										<path d="M120 79H204V94H120V79ZM114 112H210V127H114V112ZM109 145H216V160H109V145Z" fill="#C39061"/>
+										<path d="M145 73H179V96H145V73ZM143 110H180V130H143V110Z" fill="#4B3A30"/>
+										<path d="M152 159H174V190H152V159Z" fill="#4B3A30"/>
+										<path d="M31 190H288" stroke="#514335" stroke-width="5"/>
+										<path d="M222 63C245 64 262 73 278 89" stroke="#EFE0C1" stroke-width="3" stroke-linecap="round"/>
+									</svg>
+									)}
+									{place.illustration === 'campo' && (
+									<svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M65 190V94L98 72V53L160 24L222 53V72L255 94V190H65Z" fill="#A36346"/>
+										<path d="M81 103H239V190H81V103Z" fill="#D4AA78"/>
+										<path d="M129 190V128C129 111 143 97 160 97C177 97 191 111 191 128V190H129Z" fill="#594035"/>
+										<path d="M148 68V47C148 40 153 35 160 35C167 35 172 40 172 47V68H148Z" fill="#704C38"/>
+										<path d="M160 35V27M156 31H164" stroke="#F0D8AD" stroke-width="2"/>
+										<path d="M42 191H278" stroke="#514335" stroke-width="5"/>
+									</svg>
+									)}
+									{place.illustration === 'parish' && (
+									<svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M58 190V88L94 67V46L128 27V48L160 65V83L194 65V47L226 29V49L260 69V190H58Z" fill="#9B593C"/>
+										<path d="M75 101H243V190H75V101Z" fill="#D2A06B"/>
+										<path d="M133 190V146C133 127 145 114 159 114C173 114 185 127 185 146V190H133Z" fill="#4D392E"/>
+										<path d="M93 112H121V136H93V112ZM197 112H225V136H197V112Z" fill="#E8C994"/>
+										<path d="M146 91H174V102H146V91ZM153 82C153 75 158 70 160 70C166 70 171 75 171 82V91H153V82Z" fill="#704B37"/>
+										<path d="M44 191H276" stroke="#514335" stroke-width="5"/>
+									</svg>
+									)}
+									{place.illustration === 'farm' && (
+									<svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M0 149C50 119 89 128 132 147C178 168 232 115 320 135V210H0V149Z" fill="#6F7651"/>
+										<path d="M0 172C67 140 116 171 164 178C220 186 261 148 320 159V210H0V172Z" fill="#4F6047"/>
+										<path d="M165 172V83M165 101L143 83M165 111L187 91" stroke="#F4E7CE" stroke-width="5" stroke-linecap="round"/>
+										<path d="M125 190H205M137 182H193" stroke="#D3A06B" stroke-width="4"/>
+										<path d="M47 164V140M39 146L47 135L55 146M270 158V135M262 141L270 130L278 141" stroke="#394E3A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+										<circle cx="47" cy="130" r="13" fill="#7E8054"/>
+										<circle cx="270" cy="125" r="13" fill="#7E8054"/>
+									</svg>
+									)}
+									{place.illustration === 'falls' && (
+									<svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M0 101L45 47L89 75L133 30L187 79L231 42L320 104V210H0V101Z" fill="#627057"/>
+										<path d="M117 79H204V111H117V79Z" fill="#3E6670"/>
+										<path d="M133 110V155M160 110V171M187 110V154" stroke="#D6E4D9" stroke-width="9" stroke-linecap="round"/>
+										<path d="M0 166C55 148 95 161 143 175C196 191 250 151 320 166V210H0V166Z" fill="#47666A"/>
+										<path d="M47 111V79M38 87L47 76L56 87M267 111V79M258 87L267 76L276 87" stroke="#425642" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+										<circle cx="47" cy="70" r="18" fill="#75805B"/>
+										<circle cx="267" cy="70" r="18" fill="#75805B"/>
+									</svg>
+									)}
+									{place.illustration === 'coast' && (
+									<svg viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+										<path d="M0 117C45 95 85 108 119 123C158 140 202 103 243 110C272 115 298 130 320 124V210H0V117Z" fill="#54727A"/>
+										<path d="M0 151C45 137 74 142 112 157C160 176 200 142 245 146C274 148 299 159 320 155V210H0V151Z" fill="#3F5C63"/>
+										<path d="M90 141V91L116 76V62L151 46V63L179 78V91L208 76V61L237 46V62L265 78V141H90Z" fill="#A45E3F"/>
+										<path d="M105 99H250V141H105V99Z" fill="#D2A06B"/>
+										<path d="M153 141V119C153 107 162 99 173 99C184 99 193 107 193 119V141H153Z" fill="#49382E"/>
+										<path d="M79 142H275" stroke="#F2D5A6" stroke-width="3"/>
+									</svg>
+									)}
+								</div>
+								{place.imageSource ? (
+									<div class="photo-credit">
+										<a href={place.imageSource} target="_blank" rel="noopener noreferrer">
+											Photo: {place.photographer}
+										</a>
+										<span aria-hidden="true"> · </span>
+										<a href={place.licenseUrl} target="_blank" rel="noopener noreferrer">{place.license}</a>
+									</div>
+								) : !place.image ? (
+									<span class="photo-credit illustration-credit">Illustration · photo unavailable</span>
+								) : null}
+							</div>
+							<div class="place-details">
+								<div class="place-meta"><span>{place.category}</span><span>{place.location}</span></div>
+								<h2>{place.name}</h2>
+								<p>{place.description}</p>
+								<div class="place-bottom"><span>FIELD NOTE {String(index + 1).padStart(2, '0')}</span><span class="place-arrow" aria-hidden="true">↗</span></div>
+							</div>
+						</article>
+					))}
+				</div>
+
+				<div class="catalog-footer">
+					<p>Keep exploring the stories around you.</p>
+					<a href="/festivals">Discover southern Iloilo festivals <span aria-hidden="true">↗</span></a>
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(html) {
+		scroll-behavior: smooth;
+		background: var(--site-page-bg);
+	}
+
+	:global(body) {
+		margin: 0;
+		color: var(--site-text);
+		font-family: Arial, Helvetica, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	:global(a) {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.page-banner {
+		position: relative;
+		display: flex;
+		min-height: 565px;
+		overflow: hidden;
+		align-items: center;
+		background: var(--site-dark-surface);
+		color: var(--site-light-text);
+	}
+
+	.banner-texture {
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, #39312b 0%, rgb(57 49 43 / 94%) 36%, rgb(57 49 43 / 49%) 68%, rgb(57 49 43 / 16%) 100%),
+			radial-gradient(ellipse at 86% 30%, rgb(222 164 104 / 43%), transparent 48%),
+			linear-gradient(135deg, #63493a, #a96d4d 60%, #d0a16c);
+	}
+
+	.banner-copy {
+		position: relative;
+		z-index: 2;
+		width: 47%;
+		margin: 76px 0 42px 11.7%;
+	}
+
+	.eyebrow {
+		margin: 0;
+		color: #e9c89f;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		line-height: 1.6;
+	}
+
+	.eyebrow > span {
+		display: inline-block;
+		width: 28px;
+		height: 1px;
+		margin: 0 9px 3px 0;
+		background: currentColor;
+	}
+
+	.page-banner h1 {
+		margin: 24px 0 16px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(58px, 7vw, 88px);
+		font-weight: 400;
+		letter-spacing: -0.065em;
+		line-height: 0.9;
+	}
+
+	.page-banner h1 em {
+		color: #d7a674;
+		font-weight: 400;
+	}
+
+	.banner-description {
+		max-width: 370px;
+		margin: 0;
+		color: rgb(255 248 233 / 77%);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 15px;
+		line-height: 1.7;
+	}
+
+	.banner-meta {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin-top: 25px;
+		color: #d7c1a6;
+		font-size: 8px;
+		letter-spacing: 0.16em;
+	}
+
+	.banner-meta i {
+		width: 22px;
+		height: 1px;
+		background: #d7a674;
+	}
+
+	.banner-illustration {
+		position: absolute;
+		inset: 0 0 0 42%;
+		overflow: hidden;
+		background: linear-gradient(180deg, #a96d4d 0%, #d49a60 63%, #e1ba7d 100%);
+	}
+
+	.banner-sun {
+		position: absolute;
+		top: 14%;
+		right: 23%;
+		width: clamp(130px, 17vw, 220px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #e9bd7d;
+		box-shadow: 0 0 0 22px rgb(240 195 127 / 12%), 0 0 75px rgb(255 219 153 / 27%);
+	}
+
+	.banner-hill {
+		position: absolute;
+		right: -7%;
+		bottom: 3%;
+		left: -8%;
+		height: 35%;
+		border-radius: 50% 50% 0 0 / 19% 19% 0 0;
+	}
+
+	.hill-one {
+		bottom: 12%;
+		background: #887452;
+		transform: rotate(-4deg);
+	}
+
+	.hill-two {
+		background: #5c5b40;
+		transform: rotate(3deg);
+	}
+
+	.banner-illustration svg {
+		position: absolute;
+		z-index: 1;
+		right: 5%;
+		bottom: 1%;
+		width: min(60vw, 570px);
+		height: 83%;
+		filter: drop-shadow(15px 18px 15px rgb(43 32 25 / 22%));
+	}
+
+	.banner-foreground {
+		position: absolute;
+		right: -6%;
+		bottom: -11%;
+		left: -9%;
+		z-index: 2;
+		height: 18%;
+		border-radius: 50% 50% 0 0;
+		background: #454639;
+		transform: rotate(-2deg);
+	}
+
+	.banner-art-label {
+		position: absolute;
+		z-index: 3;
+		right: 6%;
+		bottom: 6%;
+		color: #fff0d6;
+		font-size: 8px;
+		letter-spacing: 0.2em;
+	}
+
+	.banner-scroll {
+		position: absolute;
+		z-index: 3;
+		bottom: 32px;
+		left: 11.7%;
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		color: rgb(255 248 233 / 62%);
+		font-size: 8px;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+	}
+
+	.banner-scroll span {
+		width: 23px;
+		height: 1px;
+		background: currentColor;
+	}
+
+	.section-wrap {
+		width: min(1120px, 82%);
+		margin: 0 auto;
+	}
+
+	.catalog {
+		padding-top: 80px;
+		padding-bottom: 90px;
+	}
+
+	.catalog-heading {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 40px;
+		margin-bottom: 37px;
+	}
+
+	.eyebrow-dark {
+		color: #a55d3b;
+	}
+
+	.catalog-heading h2 {
+		margin: 14px 0 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(38px, 4.5vw, 58px);
+		font-weight: 400;
+		letter-spacing: -0.055em;
+		line-height: 1;
+	}
+
+	.catalog-heading h2 em {
+		color: #9c573a;
+		font-weight: 400;
+	}
+
+	.catalog-intro {
+		width: min(340px, 36%);
+		margin: 0 0 3px;
+		color: #756653;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 13px;
+		line-height: 1.8;
+	}
+
+	.place-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 23px;
+	}
+
+	.place-card {
+		display: flex;
+		min-width: 0;
+		flex-direction: column;
+		background: var(--site-card-bg);
+		box-shadow: 0 4px 18px rgb(64 50 36 / 6%);
+		transition: transform 180ms ease, box-shadow 180ms ease;
+	}
+
+	.place-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 14px 30px rgb(64 50 36 / 12%);
+	}
+
+	.place-art {
+		position: relative;
+		display: grid;
+		height: 188px;
+		overflow: hidden;
+		place-items: center;
+		background-color: #e6d3b1;
+		background-image: linear-gradient(140deg, var(--art-light, #e6d3b1), var(--art-dark, #c99d6d));
+		background-position: center;
+		background-size: cover;
+	}
+
+	.place-photo {
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.place-illustration {
+		position: absolute;
+		z-index: 0;
+		inset: 0;
+	}
+
+	.photo-credit {
+		position: absolute;
+		z-index: 2;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		padding: 25px 12px 9px;
+		background: linear-gradient(transparent, rgb(30 25 21 / 78%));
+		color: #fffaf0;
+		font-size: 9px;
+		line-height: 1.4;
+	}
+
+	.photo-credit a {
+		text-decoration: underline;
+		text-decoration-color: rgb(255 250 240 / 55%);
+		text-underline-offset: 2px;
+	}
+
+	.illustration-credit {
+		display: inline-block;
+	}
+
+	.art-tower {
+		--art-light: #d6c5a6;
+		--art-dark: #a98763;
+	}
+
+	.art-campo,
+	.art-parish {
+		--art-light: #e0c49a;
+		--art-dark: #bd8055;
+	}
+
+	.art-farm {
+		--art-light: #d8c99e;
+		--art-dark: #94a07b;
+	}
+
+	.art-falls {
+		--art-light: #b4b99e;
+		--art-dark: #7d9991;
+	}
+
+	.art-coast {
+		--art-light: #d9b786;
+		--art-dark: #799499;
+	}
+
+	.place-art svg {
+		position: absolute;
+		inset: auto 0 0;
+		width: 100%;
+		height: 93%;
+	}
+
+	.art-index {
+		position: absolute;
+		z-index: 1;
+		top: 13px;
+		left: 15px;
+		color: rgb(255 249 234 / 83%);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 11px;
+		letter-spacing: 0.08em;
+	}
+
+	.place-details {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		padding: 19px 20px 17px;
+	}
+
+	.place-meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		color: #9a6346;
+		font-size: 8px;
+		font-weight: 700;
+		letter-spacing: 0.11em;
+		text-transform: uppercase;
+	}
+
+	.place-meta span:last-child {
+		color: #8d8171;
+		text-align: right;
+	}
+
+	.place-details h2 {
+		margin: 11px 0 8px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 22px;
+		font-weight: 400;
+		letter-spacing: -0.03em;
+	}
+
+	.place-details > p {
+		min-height: 66px;
+		margin: 0 0 16px;
+		color: #6d6255;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 12px;
+		line-height: 1.7;
+	}
+
+	.place-bottom {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: auto;
+		padding-top: 11px;
+		border-top: 1px solid var(--site-border);
+		color: #8c765e;
+		font-size: 8px;
+		letter-spacing: 0.15em;
+	}
+
+	.place-arrow {
+		color: #9b2c2c;
+		font-size: 16px;
+		letter-spacing: 0;
+	}
+
+	.catalog-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 35px;
+		padding-top: 20px;
+		border-top: 1px solid var(--site-border);
+	}
+
+	.catalog-footer p {
+		margin: 0;
+		color: #766653;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 14px;
+		font-style: italic;
+	}
+
+	.catalog-footer a {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		color: #754a35;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.catalog-footer a:hover {
+		color: #9b2c2c;
+	}
+
+	.catalog-footer a span {
+		font-size: 15px;
+		font-weight: 400;
+	}
+
+	@media (min-width: 1500px) {
+		.banner-copy {
+			margin-left: max(11.7%, calc((100% - 1120px) / 2));
+		}
+	}
+
+	@media (max-width: 800px) {
+		.page-banner {
+			min-height: 525px;
+		}
+
+		.banner-copy {
+			width: 54%;
+			margin-left: 8%;
+		}
+
+		.banner-illustration {
+			left: 37%;
+		}
+
+		.banner-illustration svg {
+			right: -8%;
+			width: 67vw;
+			height: 75%;
+		}
+
+		.banner-scroll {
+			left: 8%;
+		}
+
+		.section-wrap {
+			width: 86%;
+		}
+
+		.place-grid {
+			gap: 15px;
+		}
+
+		.place-art {
+			height: 155px;
+		}
+
+		.place-details {
+			padding: 15px 14px;
+		}
+
+		.place-details h2 {
+			font-size: 19px;
+		}
+
+		.place-details > p {
+			min-height: 82px;
+			font-size: 11px;
+		}
+
+	}
+
+	@media (max-width: 560px) {
+		.page-banner {
+			min-height: 690px;
+			align-items: flex-end;
+		}
+
+		.banner-texture {
+			background:
+				linear-gradient(0deg, #39312b 0%, rgb(57 49 43 / 92%) 37%, rgb(57 49 43 / 24%) 100%),
+				radial-gradient(ellipse at 77% 23%, rgb(222 164 104 / 40%), transparent 44%),
+				linear-gradient(135deg, #63493a, #a96d4d 60%, #d0a16c);
+		}
+
+		.banner-copy {
+			width: 88%;
+			margin: 0 0 89px 7%;
+		}
+
+		.page-banner h1 {
+			font-size: clamp(57px, 15vw, 76px);
+		}
+
+		.banner-description {
+			max-width: 340px;
+			font-size: 14px;
+		}
+
+		.banner-illustration {
+			inset: 0;
+			background: transparent;
+		}
+
+		.banner-sun {
+			top: 13%;
+			right: 19%;
+			width: 145px;
+		}
+
+		.banner-illustration svg {
+			right: -3%;
+			bottom: 30%;
+			width: 88vw;
+			height: 48%;
+			opacity: 0.86;
+		}
+
+		.banner-hill {
+			bottom: 33%;
+			height: 22%;
+		}
+
+		.banner-foreground {
+			bottom: 27%;
+		}
+
+		.banner-art-label {
+			right: 6%;
+			bottom: 30%;
+			font-size: 7px;
+		}
+
+		.banner-scroll {
+			bottom: 29px;
+			left: 7%;
+		}
+
+		.catalog {
+			padding-top: 61px;
+			padding-bottom: 65px;
+		}
+
+		.catalog-heading {
+			display: block;
+			margin-bottom: 27px;
+		}
+
+		.catalog-heading h2 {
+			font-size: 42px;
+		}
+
+		.catalog-intro {
+			width: 100%;
+			max-width: 350px;
+			margin-top: 17px;
+		}
+
+		.place-grid {
+			grid-template-columns: 1fr;
+			gap: 16px;
+		}
+
+		.place-card {
+			display: grid;
+			grid-template-columns: 39% 1fr;
+			grid-template-rows: 1fr;
+		}
+
+		.place-art {
+			height: 100%;
+			min-height: 208px;
+		}
+
+		.place-art svg {
+			width: 140%;
+			max-width: none;
+			height: 75%;
+			transform: translateX(-6%);
+		}
+
+		.art-index {
+			top: 11px;
+			left: 10px;
+		}
+
+		.place-details {
+			padding: 16px 14px 13px;
+		}
+
+		.place-meta {
+			flex-wrap: wrap;
+			gap: 4px;
+			font-size: 7px;
+		}
+
+		.place-meta span:last-child {
+			text-align: left;
+		}
+
+		.place-details h2 {
+			margin: 8px 0 6px;
+			font-size: 19px;
+		}
+
+		.place-details > p {
+			min-height: 0;
+			margin-bottom: 10px;
+			font-size: 10px;
+			line-height: 1.55;
+		}
+
+		.place-bottom {
+			padding-top: 8px;
+			font-size: 7px;
+		}
+
+		.catalog-footer {
+			display: block;
+			margin-top: 25px;
+		}
+
+		.catalog-footer a {
+			margin-top: 16px;
+		}
+
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) {
+			scroll-behavior: auto;
+		}
+
+		:global(*),
+		:global(*::before),
+		:global(*::after) {
+			transition-duration: 0.01ms !important;
+		}
+	}
+</style>

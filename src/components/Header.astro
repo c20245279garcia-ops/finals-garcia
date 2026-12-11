@@ -1,0 +1,207 @@
+---
+const currentPage = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+	<a class="wordmark" href="/" aria-label="Southern Iloilo home">
+		<span class="wordmark-mark" aria-hidden="true">S<span>I</span></span>
+		<span class="wordmark-name">Southern<br />Iloilo</span>
+	</a>
+	<nav class="main-nav" aria-label="Main navigation">
+		<a
+			class={currentPage === '/' ? 'active' : undefined}
+			href="/"
+			aria-current={currentPage === '/' ? 'page' : undefined}>Home</a
+		>
+		<a
+			class={currentPage === '/landmarks' ? 'active' : undefined}
+			href="/landmarks"
+			aria-current={currentPage === '/landmarks' ? 'page' : undefined}>Landmarks</a
+		>
+		<a
+			class={currentPage === '/festivals' ? 'active' : undefined}
+			href="/festivals"
+			aria-current={currentPage === '/festivals' ? 'page' : undefined}>Festivals</a
+		>
+		<a
+			class={currentPage === '/about' ? 'active' : undefined}
+			href="/about"
+			aria-current={currentPage === '/about' ? 'page' : undefined}>About</a
+		>
+		<a
+			class={currentPage === '/contact' ? 'active' : undefined}
+			href="/contact"
+			aria-current={currentPage === '/contact' ? 'page' : undefined}>Contact</a
+		>
+		<button
+			class="theme-toggle"
+			id="theme-toggle"
+			type="button"
+			aria-label="Toggle dark mode"
+			aria-pressed="false"
+		>Toggle</button>
+	</nav>
+</header>
+
+<script is:inline>
+	const themeToggle = document.getElementById('theme-toggle');
+	const themeColor = document.querySelector('meta[name="theme-color"]');
+	const storedTheme = localStorage.getItem('theme');
+	const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+	const isDark = storedTheme === 'dark' || (!storedTheme && prefersDark);
+
+	const setTheme = (dark) => {
+		document.documentElement.classList.toggle('dark', dark);
+		localStorage.setItem('theme', dark ? 'dark' : 'light');
+		themeColor?.setAttribute('content', dark ? '#2a221b' : '#ffffff');
+		if (themeToggle) {
+			themeToggle.setAttribute('aria-pressed', String(dark));
+			themeToggle.textContent = 'Toggle';
+		}
+	};
+
+	setTheme(isDark);
+	themeToggle?.addEventListener('click', () => {
+		setTheme(!document.documentElement.classList.contains('dark'));
+	});
+</script>
+
+<style>
+	.site-header {
+		position: absolute;
+		z-index: 5;
+		top: 0;
+		left: 0;
+		display: flex;
+		width: 100%;
+		height: 94px;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0 6.2%;
+		background: #ffffff;
+		color: var(--site-text);
+	}
+
+	.wordmark {
+		display: inline-flex;
+		align-items: center;
+		gap: 11px;
+	}
+
+	.wordmark-mark {
+		display: grid;
+		width: 37px;
+		height: 37px;
+		place-items: center;
+		border: 1px solid currentColor;
+		border-radius: 50%;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 19px;
+	}
+
+	.wordmark-mark span {
+		margin-left: -3px;
+		color: #c7824f;
+	}
+
+	.wordmark-name {
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 14px;
+		line-height: 1.02;
+	}
+
+	.main-nav {
+		display: flex;
+		align-items: center;
+		gap: clamp(24px, 3.2vw, 52px);
+		font-size: 10px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.main-nav a {
+		transition: color 160ms ease, background 160ms ease;
+	}
+
+	.main-nav a:hover,
+	.main-nav .active {
+		color: var(--site-accent);
+	}
+
+	.theme-toggle {
+		display: inline-flex;
+		min-width: 56px;
+		height: 36px;
+		flex: 0 0 auto;
+		align-items: center;
+		justify-content: center;
+		padding: 0 10px;
+		border: 1px solid currentColor;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+		font-family: Arial, Helvetica, sans-serif;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		transition: color 160ms ease, background 160ms ease;
+	}
+
+	.theme-toggle:hover {
+		background: #fff8e9;
+		color: #2a221b;
+	}
+
+	.theme-toggle:focus-visible {
+		outline: 1px solid #e6b887;
+		outline-offset: 3px;
+	}
+
+	@media (max-width: 800px) {
+		.site-header {
+			height: 78px;
+			padding: 0 6%;
+		}
+
+		.main-nav {
+			gap: 20px;
+			font-size: 8px;
+		}
+
+	}
+
+	@media (max-width: 560px) {
+		.site-header {
+			height: 70px;
+		}
+
+		.wordmark-mark {
+			width: 32px;
+			height: 32px;
+			font-size: 16px;
+		}
+
+		.wordmark-name {
+			font-size: 12px;
+		}
+
+		.main-nav {
+			gap: 5px;
+			font-size: 5.8px;
+		}
+
+		.theme-toggle {
+			min-width: 49px;
+			height: 29px;
+			padding: 0 6px;
+			font-size: 7px;
+		}
+	}
+
+	@media (max-width: 350px) {
+		.wordmark-name {
+			display: none;
+		}
+	}
+</style>

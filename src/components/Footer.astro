@@ -1,0 +1,115 @@
+---
+const currentPage = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<footer class="site-footer">
+	<a class="wordmark footer-wordmark" href="/" aria-label="Southern Iloilo home">
+		<span class="wordmark-mark" aria-hidden="true">S<span>I</span></span>
+		<span class="wordmark-name">Southern<br />Iloilo</span>
+	</a>
+	<p>A little closer to the stories that stay.</p>
+	<nav class="footer-nav" aria-label="Footer navigation">
+		<a href="/landmarks" aria-current={currentPage === '/landmarks' ? 'page' : undefined}>Landmarks</a>
+		<a href="/festivals" aria-current={currentPage === '/festivals' ? 'page' : undefined}>Festivals</a>
+		<a href="/about" aria-current={currentPage === '/about' ? 'page' : undefined}>About</a>
+		<a href="/contact" aria-current={currentPage === '/contact' ? 'page' : undefined}>Contact</a>
+	</nav>
+	<span class="copyright">HER-13 · PANAY ISLAND, PHILIPPINES</span>
+</footer>
+
+<style>
+	.site-footer {
+		display: grid;
+		min-height: 140px;
+		grid-template-columns: 1.2fr 1.3fr 1fr auto;
+		align-items: center;
+		gap: 25px;
+		padding: 25px 9%;
+		background: var(--site-card-bg);
+		color: var(--site-text);
+	}
+
+	.footer-wordmark {
+		display: inline-flex;
+		width: max-content;
+		align-items: center;
+		gap: 11px;
+	}
+
+	.wordmark-mark {
+		display: grid;
+		width: 33px;
+		height: 33px;
+		place-items: center;
+		border: 1px solid currentColor;
+		border-radius: 50%;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 17px;
+	}
+
+	.wordmark-mark span {
+		margin-left: -3px;
+		color: #c7824f;
+	}
+
+	.wordmark-name {
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 13px;
+		line-height: 1.02;
+	}
+
+	.site-footer > p {
+		margin: 0;
+		color: var(--site-text-muted);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 13px;
+		font-style: italic;
+	}
+
+	.footer-nav {
+		display: flex;
+		gap: 20px;
+		font-size: 9px;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.footer-nav a:hover {
+		color: var(--site-accent);
+	}
+
+	.copyright {
+		color: var(--site-text-muted);
+		font-size: 8px;
+		letter-spacing: 0.12em;
+		white-space: nowrap;
+	}
+
+	@media (max-width: 800px) {
+		.site-footer {
+			grid-template-columns: 1fr 1fr;
+			padding-right: 7%;
+			padding-left: 7%;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.site-footer {
+			gap: 17px 12px;
+			padding: 23px 7%;
+		}
+
+		.site-footer > p {
+			font-size: 11px;
+		}
+
+		.footer-nav {
+			gap: 12px;
+			font-size: 8px;
+		}
+
+		.copyright {
+			font-size: 7px;
+		}
+	}
+</style>

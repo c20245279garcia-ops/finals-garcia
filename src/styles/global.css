@@ -21,11 +21,158 @@
   --color-indigo-light: #3d5490;
 }
 
+:root {
+  --site-page-bg: #ffffff;
+  --site-card-bg: #ffffff;
+  --site-surface-muted: #f7f7f7;
+  --site-text: #2a221b;
+  --site-text-muted: #4a3f35;
+  --site-border: #e0e0e0;
+  --site-dark-surface: #362d25;
+  --site-dark-base: #2a221b;
+  --site-light-text: #faf6f0;
+  --site-light-muted: #e0ccb0;
+  --site-accent: #9b2c2c;
+}
+
+html {
+  color-scheme: light;
+  background: var(--site-page-bg);
+}
+
+body {
+  background-color: var(--site-page-bg);
+  color: var(--site-text);
+}
+
 /* Dark mode tokens */
 .dark {
-  --color-ochre-50: #1a1612;
-  --color-ochre-100: #2a221b;
-  --color-bark-700: #c9a97a;
-  --color-bark-800: #e0ccb0;
-  --color-bark-900: #f0e6d6;
+  color-scheme: dark;
+  --site-page-bg: #2a221b;
+  --site-card-bg: #362d25;
+  --site-surface-muted: #4a3f35;
+  --site-text: #faf6f0;
+  --site-text-muted: #e0ccb0;
+  --site-border: #4a3f35;
+  --site-dark-surface: #4a3f35;
+  --site-dark-base: #2a221b;
+  --site-light-text: #faf6f0;
+  --site-light-muted: #e0ccb0;
+  --site-accent: #d7a674;
+  --color-ochre-50: #2a221b;
+  --color-ochre-100: #362d25;
+  --color-bark-900: #faf6f0;
+}
+
+:root.dark body {
+  background: var(--site-page-bg);
+  color: var(--site-text);
+}
+
+:root.dark .site-header {
+  background: var(--site-dark-surface);
+}
+
+:root.dark .hero,
+:root.dark .page-banner,
+:root.dark .festival-banner {
+  background-color: var(--site-dark-surface);
+}
+
+:root.dark .highlights {
+  background-color: var(--site-dark-base);
+}
+
+:root.dark .hero-art,
+:root.dark .banner-illustration,
+:root.dark .banner-weave {
+  filter: brightness(0.94) saturate(0.95);
+}
+
+:root.dark .hero::after {
+  background:
+    linear-gradient(90deg, rgb(74 63 53 / 84%) 0%, rgb(74 63 53 / 66%) 34%, rgb(74 63 53 / 20%) 69%, rgb(74 63 53 / 7%) 100%),
+    linear-gradient(0deg, rgb(42 34 27 / 14%), transparent 32%);
+}
+
+:root.dark .overview,
+:root.dark .catalog,
+:root.dark .festival-list,
+:root.dark .about-page,
+:root.dark .contact-page {
+  background-color: var(--site-page-bg);
+  color: var(--site-text);
+}
+
+:root.dark .overview-copy,
+:root.dark .catalog-intro,
+:root.dark .section-intro,
+:root.dark .catalog-footer p,
+:root.dark .festival-note p {
+  color: var(--site-text-muted);
+}
+
+:root.dark .overview-stats {
+  border-color: var(--site-border);
+}
+
+:root.dark .overview-stats strong {
+  color: var(--site-text);
+}
+
+:root.dark .highlight-card,
+:root.dark .place-card,
+:root.dark .festival-card {
+  background: var(--site-card-bg);
+  color: var(--site-text);
+}
+
+:root.dark .card-description,
+:root.dark .place-details > p,
+:root.dark .festival-description {
+  color: var(--site-text-muted);
+}
+
+:root.dark .place-details > p {
+  color: var(--site-text-muted) !important;
+}
+
+:root.dark .eyebrow-dark,
+:root.dark .section-label,
+:root.dark .section-label span,
+:root.dark .overview-stats span,
+:root.dark .overview h2 em,
+:root.dark .catalog-heading h2 em,
+:root.dark .section-heading h2 em,
+:root.dark .text-link,
+:root.dark .card-location,
+:root.dark .place-meta,
+:root.dark .place-meta span:last-child,
+:root.dark .festival-place,
+:root.dark .catalog-footer a,
+:root.dark .festival-note a,
+:root.dark .place-arrow,
+:root.dark .festival-arrow {
+  color: var(--site-accent) !important;
+}
+
+:root.dark .card-topline,
+:root.dark .site-footer > p {
+  color: var(--site-text-muted) !important;
+}
+
+:root.dark .card-link,
+:root.dark .place-bottom,
+:root.dark .festival-rule {
+  border-color: var(--site-border);
+  color: var(--site-text-muted);
+}
+
+:root.dark .site-footer {
+  background: var(--site-dark-surface);
+  color: var(--site-text);
+}
+
+:root.dark .site-footer > p {
+  color: var(--site-text-muted) !important;
 }

@@ -1,0 +1,12 @@
+---
+interface Props { name: string; category: string; description: string; image: string; }
+const { name, category, description, image } = Astro.props;
+---
+<article class="bg-white dark:bg-bark-800 rounded-lg shadow-md overflow-hidden">
+  <img src={image} alt={name} class="w-full h-48 object-cover" loading="lazy" />
+  <div class="p-4">
+    <span class="text-xs uppercase tracking-wider text-crimson dark:text-crimson-light">{category}</span>
+    <h3 class="text-xl font-semibold mt-1">{name}</h3>
+    <p class="mt-2 text-sm text-bark-700 dark:text-ochre-200">{description}</p>
+  </div>
+</article>

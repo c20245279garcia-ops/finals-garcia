@@ -1,0 +1,287 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="Send a question or suggestion about the Miagao and southern Iloilo guide."
+		/>
+		<meta name="theme-color" content="#ffffff" />
+		<title>Contact — Miagao &amp; Southern Iloilo</title>
+	</head>
+	<body>
+		<Header />
+
+		<main class="contact-page">
+			<section class="contact-hero" aria-labelledby="contact-title">
+				<p class="contact-eyebrow">QUESTIONS · SUGGESTIONS · LOCAL STORIES</p>
+				<h1 id="contact-title">Let’s keep<br />the conversation <em>going.</em></h1>
+				<p>Share a question or suggest a correction for this guide to Miagao and southern Iloilo.</p>
+			</section>
+
+			<section class="contact-content" aria-label="Contact form">
+				<form id="contact-form">
+					<label>
+						<span>Your name</span>
+						<input name="name" type="text" autocomplete="name" required />
+					</label>
+					<label>
+						<span>Your email</span>
+						<input name="email" type="email" autocomplete="email" required />
+					</label>
+					<label>
+						<span>Subject</span>
+						<input name="subject" type="text" required />
+					</label>
+					<label>
+						<span>Message</span>
+						<textarea name="message" rows="6" required></textarea>
+					</label>
+					<button type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+					<p class="contact-note" id="contact-status" aria-live="polite">
+						Submitting opens your email app with a prepared draft. Add the recipient before sending; no public contact email has been configured.
+					</p>
+				</form>
+				<aside class="contact-aside">
+					<p class="contact-eyebrow">A NOTE ABOUT THIS FORM</p>
+					<h2>No message is stored on this site.</h2>
+					<p>
+						This static guide has no message server. The form checks the required fields and prepares an email draft in your email app; you can review it and add the recipient before sending.
+					</p>
+					<a href="/about">Learn about this guide <span aria-hidden="true">↗</span></a>
+				</aside>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<script>
+	const contactForm = document.querySelector('#contact-form');
+	const contactStatus = document.querySelector('#contact-status');
+
+	contactForm?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const formData = new FormData(contactForm);
+		const subject = String(formData.get('subject')).trim();
+		const body = [
+			`Name: ${String(formData.get('name')).trim()}`,
+			`Email: ${String(formData.get('email')).trim()}`,
+			'',
+			String(formData.get('message')).trim(),
+		].join('\n');
+
+		window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+		if (contactStatus) {
+			contactStatus.textContent =
+				'Your email app should open with the draft. Add the recipient before sending.';
+		}
+	});
+</script>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(body) {
+		margin: 0;
+		font-family: Arial, Helvetica, sans-serif;
+	}
+
+	.contact-page {
+		min-height: calc(100vh - 140px);
+		background: var(--site-page-bg);
+		color: var(--site-text);
+	}
+
+	.contact-hero {
+		padding: 170px max(8%, calc((100% - 1080px) / 2)) 68px;
+		background: var(--site-dark-surface);
+		color: var(--site-light-text);
+	}
+
+	.contact-eyebrow {
+		margin: 0 0 19px;
+		color: #d7a674;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+	}
+
+	.contact-hero h1 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(52px, 7vw, 82px);
+		font-weight: 400;
+		letter-spacing: -0.06em;
+		line-height: 0.98;
+	}
+
+	.contact-hero h1 em {
+		color: #d7a674;
+		font-weight: 400;
+	}
+
+	.contact-hero > p:last-child {
+		max-width: 530px;
+		margin: 24px 0 0;
+		color: rgb(255 248 233 / 78%);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 15px;
+		line-height: 1.8;
+	}
+
+	.contact-content {
+		display: grid;
+		max-width: 1080px;
+		grid-template-columns: 1.2fr 0.8fr;
+		gap: 78px;
+		margin: 0 auto;
+		padding: 62px 0 90px;
+	}
+
+	#contact-form {
+		display: grid;
+		gap: 20px;
+	}
+
+	#contact-form label {
+		display: grid;
+		gap: 8px;
+		color: var(--site-text-muted);
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	#contact-form input,
+	#contact-form textarea {
+		width: 100%;
+		border: 1px solid var(--site-border);
+		border-radius: 0;
+		padding: 12px 13px;
+		background: var(--site-card-bg);
+		color: var(--site-text);
+		font: 14px Georgia, 'Times New Roman', serif;
+		letter-spacing: normal;
+		text-transform: none;
+	}
+
+	#contact-form textarea {
+		resize: vertical;
+	}
+
+	#contact-form input:focus-visible,
+	#contact-form textarea:focus-visible {
+		outline: 2px solid #9c573a;
+		outline-offset: 2px;
+	}
+
+	#contact-form button {
+		display: flex;
+		width: max-content;
+		align-items: center;
+		gap: 24px;
+		border: 0;
+		padding: 14px 18px;
+		background: #9c573a;
+		color: #fff8e9;
+		cursor: pointer;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	#contact-form button:hover {
+		background: #75412f;
+	}
+
+	.contact-note {
+		margin: -7px 0 0;
+		color: var(--site-text-muted);
+		font-size: 11px;
+		line-height: 1.65;
+	}
+
+	.contact-aside {
+		align-self: start;
+		padding: 26px;
+		background: var(--site-surface-muted);
+	}
+
+	.contact-aside h2 {
+		margin: 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 29px;
+		font-weight: 400;
+		line-height: 1.1;
+	}
+
+	.contact-aside > p:not(.contact-eyebrow) {
+		color: var(--site-text-muted);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 13px;
+		line-height: 1.8;
+	}
+
+	.contact-aside a {
+		display: inline-block;
+		margin-top: 10px;
+		color: var(--site-accent);
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	:global(:root.dark) .contact-page {
+		background: var(--site-page-bg);
+		color: var(--site-text);
+	}
+
+	:global(:root.dark) #contact-form label,
+	:global(:root.dark) .contact-note,
+	:global(:root.dark) .contact-aside > p:not(.contact-eyebrow) {
+		color: var(--site-text-muted);
+	}
+
+	:global(:root.dark) #contact-form input,
+	:global(:root.dark) #contact-form textarea,
+	:global(:root.dark) .contact-aside {
+		border-color: var(--site-border);
+		background: var(--site-card-bg);
+		color: var(--site-text);
+	}
+
+	@media (max-width: 900px) {
+		.contact-content {
+			gap: 40px;
+			padding: 52px 7% 75px;
+		}
+	}
+
+	@media (max-width: 650px) {
+		.contact-hero {
+			padding: 142px 7% 56px;
+		}
+
+		.contact-content {
+			grid-template-columns: 1fr;
+			gap: 35px;
+		}
+	}
+</style>

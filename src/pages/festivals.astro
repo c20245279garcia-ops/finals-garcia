@@ -1,0 +1,742 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { festivals } from '../data/festivals.js';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="Find festivals celebrating Miagao's Salakayan history and hablon weaving, plus nearby Iloilo City events."
+		/>
+		<meta name="theme-color" content="#ffffff" />
+		<title>Festivals &amp; Living Culture — Southern Iloilo</title>
+	</head>
+	<body>
+		<Header />
+
+		<main>
+			<section class="festival-banner" aria-labelledby="page-title">
+				<div class="banner-copy">
+					<p class="eyebrow"><span></span> LIVING CULTURE · CELEBRATION · CRAFT</p>
+					<h1 id="page-title">The south<br />comes <em>alive.</em></h1>
+					<p class="banner-description">
+						Follow the rhythm of Miagao, where history takes to the streets and hablon weaves generations together.
+					</p>
+					<a class="banner-link" href="#festival-list">Find a festival <span aria-hidden="true">↓</span></a>
+				</div>
+				<div class="banner-weave" aria-hidden="true">
+					<div class="weave-sun"></div>
+					<div class="weave-loom">
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+					</div>
+					<div class="weave-caption">THREADS OF TRADITION</div>
+				</div>
+			</section>
+
+			<section class="festival-list section-wrap" id="festival-list" aria-labelledby="festival-title">
+				<div class="section-heading">
+					<div>
+						<p class="eyebrow eyebrow-dark">Mark the calendar</p>
+						<h2 id="festival-title">Gather, celebrate, <em>remember.</em></h2>
+					</div>
+					<p class="section-intro">
+						These two Miagao celebrations bring local history and hablon weaving into the streets.
+					</p>
+				</div>
+
+				<div class="festival-grid">
+					{festivals.map((festival, index) => (
+						<article class={`festival-card art-${festival.art}`}>
+							<div class={`festival-art${festival.image ? ' has-photo' : ''}`}>
+								{festival.image && (
+									<img
+										class="festival-photo"
+										src={festival.image}
+										alt={festival.imageAlt}
+										loading="lazy"
+										decoding="async"
+									/>
+								)}
+								<span class="festival-number" aria-hidden="true">
+									{String(index + 1).padStart(2, '0')} / {String(festivals.length).padStart(2, '0')}
+								</span>
+								{!festival.image && (
+									<div class="festival-illustration" aria-hidden="true">
+										<div class="festival-sun"></div>
+										<div class="festival-pattern"><i></i><i></i><i></i><i></i><i></i></div>
+										<span class="festival-art-word">
+											{festival.art === 'hablon' ? 'H' : festival.art === 'paraw' ? 'P' : festival.art === 'dinagyang' ? 'D' : 'S'}
+										</span>
+									</div>
+								)}
+								<span class="festival-month" aria-hidden="true">{festival.month}</span>
+								{festival.imageSource ? (
+									<div class="festival-credit">
+										<a href={festival.imageSource} target="_blank" rel="noopener noreferrer">
+											Photo: {festival.photographer}
+										</a>
+										<span aria-hidden="true"> · </span>
+										<a href={festival.licenseUrl} target="_blank" rel="noopener noreferrer">{festival.license}</a>
+									</div>
+								) : !festival.image ? (
+									<span class="festival-photo-note">Photo unavailable</span>
+								) : null}
+							</div>
+							<div class="festival-details">
+								<p class="festival-place">{festival.location}</p>
+								<h3>{festival.name}</h3>
+								<p class="festival-description">{festival.description}</p>
+								<div class="festival-rule"><span>{festival.month}</span><span class="festival-arrow" aria-hidden="true">↗</span></div>
+							</div>
+						</article>
+					))}
+				</div>
+
+				<div class="festival-note">
+					<p>Planning around an event? Confirm dates with local organizers before you travel.</p>
+					<a href="/landmarks">Explore the landmarks <span aria-hidden="true">↗</span></a>
+				</div>
+			</section>
+		</main>
+
+		<Footer />
+	</body>
+</html>
+
+<style>
+	:global(*) {
+		box-sizing: border-box;
+	}
+
+	:global(html) {
+		scroll-behavior: smooth;
+		background: var(--site-page-bg);
+	}
+
+	:global(body) {
+		margin: 0;
+		color: var(--site-text);
+		font-family: Arial, Helvetica, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	:global(a) {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.festival-banner {
+		position: relative;
+		display: flex;
+		min-height: 570px;
+		overflow: hidden;
+		align-items: center;
+		background: var(--site-dark-surface);
+		color: var(--site-light-text);
+	}
+
+	.banner-copy {
+		position: relative;
+		z-index: 2;
+		width: min(520px, 48%);
+		margin: 70px 0 45px 11.7%;
+	}
+
+	.eyebrow {
+		margin: 0;
+		color: #e9c89f;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		line-height: 1.6;
+	}
+
+	.eyebrow > span {
+		display: inline-block;
+		width: 27px;
+		height: 1px;
+		margin: 0 9px 3px 0;
+		background: currentColor;
+	}
+
+	.festival-banner h1 {
+		margin: 24px 0 17px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(58px, 7vw, 88px);
+		font-weight: 400;
+		letter-spacing: -0.065em;
+		line-height: 0.91;
+	}
+
+	.festival-banner h1 em {
+		color: #d7a674;
+		font-weight: 400;
+	}
+
+	.banner-description {
+		max-width: 370px;
+		margin: 0;
+		color: rgb(255 248 233 / 78%);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 15px;
+		line-height: 1.75;
+	}
+
+	.banner-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 18px;
+		margin-top: 29px;
+		padding-bottom: 8px;
+		border-bottom: 1px solid #d7a674;
+		color: #f2dfc1;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.13em;
+		text-transform: uppercase;
+	}
+
+	.banner-link span {
+		font-size: 15px;
+		font-weight: 400;
+	}
+
+	.banner-weave {
+		position: absolute;
+		inset: 0 0 0 41%;
+		overflow: hidden;
+		background:
+			linear-gradient(90deg, #40342c 0%, rgb(64 52 44 / 30%) 30%, rgb(64 52 44 / 7%) 100%),
+			linear-gradient(140deg, #654a3b, #b37b53 62%, #d2a56d);
+	}
+
+	.weave-sun {
+		position: absolute;
+		top: 12%;
+		right: 23%;
+		width: clamp(150px, 18vw, 230px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background: #e8bc7c;
+		box-shadow: 0 0 0 24px rgb(240 195 127 / 12%), 0 0 80px rgb(255 219 153 / 25%);
+	}
+
+	.weave-loom {
+		position: absolute;
+		top: 21%;
+		right: 12%;
+		display: grid;
+		width: min(43vw, 500px);
+		height: 73%;
+		grid-template-columns: repeat(6, 1fr);
+		transform: rotate(8deg);
+		box-shadow: 18px 22px 30px rgb(38 27 22 / 26%);
+	}
+
+	.weave-loom i {
+		background: repeating-linear-gradient(0deg, #993f35 0 9px, #b15842 9px 12px);
+	}
+
+	.weave-loom i:nth-child(3n + 2) {
+		background: repeating-linear-gradient(0deg, #31475b 0 9px, #4a6374 9px 12px);
+	}
+
+	.weave-loom i:nth-child(3n) {
+		background: repeating-linear-gradient(0deg, #d0a263 0 9px, #e5bf84 9px 12px);
+	}
+
+	.weave-loom i:nth-child(2n) {
+		border-left: 3px solid #f1dfbf;
+	}
+
+	.weave-caption {
+		position: absolute;
+		right: 7%;
+		bottom: 7%;
+		color: #fff0d6;
+		font-size: 8px;
+		letter-spacing: 0.2em;
+	}
+
+	.section-wrap {
+		width: min(1120px, 82%);
+		margin: 0 auto;
+	}
+
+	.festival-list {
+		padding-top: 79px;
+		padding-bottom: 87px;
+	}
+
+	.section-heading {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 40px;
+		margin-bottom: 36px;
+	}
+
+	.eyebrow-dark {
+		color: #a55d3b;
+	}
+
+	.section-heading h2 {
+		max-width: 640px;
+		margin: 14px 0 0;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: clamp(37px, 4.5vw, 57px);
+		font-weight: 400;
+		letter-spacing: -0.055em;
+		line-height: 1;
+	}
+
+	.section-heading h2 em {
+		color: #9c573a;
+		font-weight: 400;
+	}
+
+	.section-intro {
+		width: min(340px, 36%);
+		margin: 0 0 3px;
+		color: #756653;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 13px;
+		line-height: 1.8;
+	}
+
+	.festival-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 22px;
+	}
+
+	.festival-card {
+		display: grid;
+		min-width: 0;
+		grid-template-columns: 41% 1fr;
+		background: var(--site-card-bg);
+		box-shadow: 0 4px 18px rgb(64 50 36 / 6%);
+		transition: transform 180ms ease, box-shadow 180ms ease;
+	}
+
+	.festival-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 14px 30px rgb(64 50 36 / 12%);
+	}
+
+	.festival-art {
+		position: relative;
+		display: flex;
+		min-height: 255px;
+		overflow: hidden;
+		align-items: flex-end;
+		padding: 17px;
+		background: #853e35;
+		color: #fff5df;
+	}
+
+	.art-hablon .festival-art {
+		background: #35485a;
+	}
+
+	.art-paraw .festival-art {
+		background: #54717a;
+	}
+
+	.art-dinagyang .festival-art {
+		background: #9b5536;
+	}
+
+	.festival-art::before {
+		position: absolute;
+		inset: 0;
+		background: repeating-linear-gradient(135deg, rgb(255 232 194 / 16%) 0 2px, transparent 2px 17px);
+		content: '';
+	}
+
+	.art-hablon .festival-art::before {
+		background:
+			repeating-linear-gradient(0deg, transparent 0 10px, rgb(236 214 177 / 31%) 10px 12px),
+			repeating-linear-gradient(90deg, transparent 0 15px, rgb(236 214 177 / 23%) 15px 17px);
+	}
+
+	.art-paraw .festival-art::before {
+		background: repeating-linear-gradient(0deg, transparent 0 18px, rgb(244 232 202 / 23%) 18px 20px);
+	}
+
+	.art-dinagyang .festival-art::before {
+		background:
+			radial-gradient(circle at 50% 50%, transparent 0 21%, rgb(244 232 202 / 22%) 21.5% 22%, transparent 22.5% 39%, rgb(244 232 202 / 20%) 39.5% 40%, transparent 40.5%),
+			repeating-linear-gradient(135deg, rgb(255 232 194 / 12%) 0 2px, transparent 2px 17px);
+	}
+
+	.festival-art.has-photo::before {
+		z-index: 1;
+		background: linear-gradient(0deg, rgb(28 23 19 / 78%), transparent 42%);
+	}
+
+	.festival-photo {
+		position: absolute;
+		z-index: 0;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.festival-illustration {
+		position: absolute;
+		inset: 0;
+	}
+
+	.festival-number,
+	.festival-month,
+	.festival-art-word {
+		position: relative;
+		z-index: 1;
+	}
+
+	.festival-number {
+		position: absolute;
+		z-index: 2;
+		top: 16px;
+		left: 17px;
+		font-size: 8px;
+		letter-spacing: 0.17em;
+	}
+
+	.festival-sun {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 104px;
+		aspect-ratio: 1;
+		border: 1px solid rgb(255 242 213 / 58%);
+		border-radius: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	.festival-sun::before,
+	.festival-sun::after {
+		position: absolute;
+		inset: 12px;
+		border: 1px solid rgb(255 242 213 / 40%);
+		border-radius: 50%;
+		content: '';
+	}
+
+	.festival-sun::after {
+		inset: 26px;
+	}
+
+	.festival-pattern {
+		position: absolute;
+		inset: 0 0 0 50%;
+		display: flex;
+		align-items: center;
+		justify-content: space-evenly;
+		transform: rotate(18deg) scale(1.3);
+	}
+
+	.festival-pattern i {
+		width: 7px;
+		height: 145%;
+		background: rgb(233 200 159 / 20%);
+	}
+
+	.festival-pattern i:nth-child(2n) {
+		background: rgb(44 62 107 / 47%);
+	}
+
+	.festival-pattern i:nth-child(3n) {
+		background: rgb(155 44 44 / 42%);
+	}
+
+	.festival-art-word {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		color: rgb(255 242 213 / 84%);
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 79px;
+		transform: translate(-50%, -50%);
+	}
+
+	.festival-month {
+		font-size: 8px;
+		font-weight: 700;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+	}
+
+	.festival-credit,
+	.festival-photo-note {
+		position: absolute;
+		z-index: 3;
+		right: 9px;
+		bottom: 9px;
+		color: #fffaf0;
+		font-size: 7px;
+		line-height: 1.4;
+		text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
+	}
+
+	.festival-credit {
+		display: flex;
+		align-items: center;
+		gap: 3px;
+	}
+
+	.festival-credit a {
+		text-decoration: underline;
+		text-decoration-color: rgb(255 250 240 / 65%);
+		text-underline-offset: 2px;
+	}
+
+	.festival-photo-note {
+		max-width: 90px;
+		top: 12px;
+		bottom: auto;
+		text-align: right;
+	}
+
+	.festival-details {
+		display: flex;
+		min-width: 0;
+		flex-direction: column;
+		padding: 22px 21px 17px;
+	}
+
+	.festival-place {
+		margin: 0 0 9px;
+		color: #9a6346;
+		font-size: 8px;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.festival-details h3 {
+		margin: 0 0 10px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 23px;
+		font-weight: 400;
+		letter-spacing: -0.035em;
+		line-height: 1.1;
+	}
+
+	.festival-description {
+		margin: 0 0 18px;
+		color: #6d6255;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 12px;
+		line-height: 1.75;
+	}
+
+	.festival-rule {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: auto;
+		padding-top: 11px;
+		border-top: 1px solid var(--site-border);
+		color: #8c765e;
+		font-size: 8px;
+		font-weight: 700;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+	}
+
+	.festival-arrow {
+		color: #9b2c2c;
+		font-size: 16px;
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.festival-note {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 35px;
+		padding-top: 20px;
+		border-top: 1px solid var(--site-border);
+	}
+
+	.festival-note p {
+		margin: 0;
+		color: #766653;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 13px;
+		font-style: italic;
+	}
+
+	.festival-note a {
+		display: flex;
+		align-items: center;
+		gap: 13px;
+		color: #754a35;
+		font-size: 9px;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+
+	.festival-note a:hover {
+		color: #9b2c2c;
+	}
+
+	.festival-note a span {
+		font-size: 15px;
+		font-weight: 400;
+	}
+
+	@media (max-width: 900px) {
+		.section-wrap {
+			width: 86%;
+		}
+
+		.festival-grid {
+			gap: 15px;
+		}
+
+		.festival-card {
+			grid-template-columns: 37% 1fr;
+		}
+
+		.festival-art {
+			min-height: 235px;
+			padding: 13px;
+		}
+
+		.festival-details {
+			padding: 17px 15px 14px;
+		}
+
+		.festival-details h3 {
+			font-size: 20px;
+		}
+	}
+
+	@media (max-width: 650px) {
+		.festival-banner {
+			min-height: 690px;
+			align-items: flex-end;
+		}
+
+		.banner-copy {
+			width: 88%;
+			margin: 0 0 76px 7%;
+		}
+
+		.festival-banner h1 {
+			font-size: clamp(57px, 15vw, 76px);
+		}
+
+		.banner-description {
+			max-width: 340px;
+			font-size: 14px;
+		}
+
+		.banner-weave {
+			inset: 0;
+			background:
+				linear-gradient(0deg, #40342c 0%, rgb(64 52 44 / 88%) 39%, rgb(64 52 44 / 14%) 100%),
+				linear-gradient(140deg, #654a3b, #b37b53 62%, #d2a56d);
+		}
+
+		.weave-sun {
+			top: 12%;
+			right: 19%;
+			width: 145px;
+		}
+
+		.weave-loom {
+			top: 18%;
+			right: 18%;
+			width: 56vw;
+			height: 44%;
+		}
+
+		.weave-caption {
+			right: 7%;
+			bottom: 39%;
+			font-size: 7px;
+		}
+
+		.festival-list {
+			padding-top: 61px;
+			padding-bottom: 66px;
+		}
+
+		.section-heading {
+			display: block;
+			margin-bottom: 27px;
+		}
+
+		.section-heading h2 {
+			font-size: 42px;
+		}
+
+		.section-intro {
+			width: 100%;
+			max-width: 350px;
+			margin-top: 17px;
+		}
+
+		.festival-grid {
+			grid-template-columns: 1fr;
+			gap: 15px;
+		}
+
+		.festival-card {
+			grid-template-columns: 39% 1fr;
+		}
+
+		.festival-art {
+			min-height: 225px;
+		}
+
+		.festival-details {
+			padding: 17px 15px 14px;
+		}
+
+		.festival-details h3 {
+			font-size: 19px;
+		}
+
+		.festival-description {
+			font-size: 11px;
+		}
+
+		.festival-note {
+			display: block;
+			margin-top: 25px;
+		}
+
+		.festival-note a {
+			margin-top: 16px;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		:global(html) {
+			scroll-behavior: auto;
+		}
+
+		:global(*),
+		:global(*::before),
+		:global(*::after) {
+			transition-duration: 0.01ms !important;
+		}
+	}
+</style>
