@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  /* 60% — Ochre Limestone (base backgrounds, cards) */
+  --color-ochre-50: #faf6f0;
+  --color-ochre-100: #f0e6d6;
+  --color-ochre-200: #e0ccb0;
+  --color-ochre-300: #c9a97a;
+  --color-ochre-400: #b8905a;
+  --color-ochre-500: #a67c4a;
+
+  /* 30% — Dark Bark (text, nav, footer, structure) */
+  --color-bark-700: #4a3f35;
+  --color-bark-800: #362d25;
+  --color-bark-900: #2a221b;
+
+  /* 10% — Woven Crimson & Indigo (CTAs, accents, tags) */
+  --color-crimson: #9b2c2c;
+  --color-crimson-light: #c53030;
+  --color-indigo: #2c3e6b;
+  --color-indigo-light: #3d5490;
+}
+
+/* Dark mode tokens */
+.dark {
+  --color-ochre-50: #1a1612;
+  --color-ochre-100: #2a221b;
+  --color-bark-700: #c9a97a;
+  --color-bark-800: #e0ccb0;
+  --color-bark-900: #f0e6d6;
+}
